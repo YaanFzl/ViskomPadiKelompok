@@ -1,0 +1,235 @@
+{
+  "metadata": {
+    "timestamp": "2025-12-09 11:52:34",
+    "total_images_processed": 120,
+    "valid_samples": 120,
+    "success_rate": "100.00%",
+    "processing_time_seconds": 111.68495583534241,
+    "classes": [
+      "Bacterial leaf blight",
+      "Brown spot",
+      "Leaf smut"
+    ],
+    "train_test_split": "70-30",
+    "random_state": 42
+  },
+  "dataset_info": {
+    "total_samples": 120,
+    "samples_per_class": {
+      "Bacterial leaf blight": 40,
+      "Brown spot": 40,
+      "Leaf smut": 40
+    },
+    "train_samples": 84,
+    "test_samples": 36
+  },
+  "model_1": {
+    "name": "Model 1 - Full Features",
+    "feature_count": 88,
+    "feature_breakdown": {
+      "color_features": 14,
+      "shape_features": 4,
+      "texture_features": 70,
+      "texture_details": "Grayscale GLCM (22) + HSV H,S,V GLCM (48)"
+    },
+    "hyperparameters": {
+      "svm__C": 10,
+      "svm__gamma": 0.1
+    },
+    "performance": {
+      "train_accuracy": 0.9880952380952381,
+      "test_accuracy": 0.8611111111111112,
+      "train_accuracy_percent": "98.81%",
+      "test_accuracy_percent": "86.11%"
+    },
+    "per_class_metrics": {
+      "Bacterial leaf blight": {
+        "samples": 12,
+        "correct": 12,
+        "accuracy": 1.0,
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1_score": 0.9600000000000001
+      },
+      "Brown spot": {
+        "samples": 12,
+        "correct": 8,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.8888888888888888,
+        "recall": 0.6666666666666666,
+        "f1_score": 0.761904761904762
+      },
+      "Leaf smut": {
+        "samples": 12,
+        "correct": 11,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.7857142857142857,
+        "recall": 0.9166666666666666,
+        "f1_score": 0.8461538461538461
+      }
+    },
+    "confusion_matrix": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        1,
+        8,
+        3
+      ],
+      [
+        0,
+        1,
+        11
+      ]
+    ]
+  },
+  "model_2": {
+    "name": "Model 2 - Reduced HSV",
+    "feature_count": 72,
+    "feature_breakdown": {
+      "color_features": 14,
+      "shape_features": 4,
+      "texture_features": 54,
+      "texture_details": "Grayscale GLCM (22) + HSV H,S GLCM (32)"
+    },
+    "hyperparameters": {
+      "svm__C": 10,
+      "svm__gamma": "scale"
+    },
+    "performance": {
+      "train_accuracy": 0.9880952380952381,
+      "test_accuracy": 0.8611111111111112,
+      "train_accuracy_percent": "98.81%",
+      "test_accuracy_percent": "86.11%"
+    },
+    "per_class_metrics": {
+      "Bacterial leaf blight": {
+        "samples": 12,
+        "correct": 12,
+        "accuracy": 1.0,
+        "precision": 0.9230769230769231,
+        "recall": 1.0,
+        "f1_score": 0.9600000000000001
+      },
+      "Brown spot": {
+        "samples": 12,
+        "correct": 8,
+        "accuracy": 0.6666666666666666,
+        "precision": 0.8888888888888888,
+        "recall": 0.6666666666666666,
+        "f1_score": 0.761904761904762
+      },
+      "Leaf smut": {
+        "samples": 12,
+        "correct": 11,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.7857142857142857,
+        "recall": 0.9166666666666666,
+        "f1_score": 0.8461538461538461
+      }
+    },
+    "confusion_matrix": [
+      [
+        12,
+        0,
+        0
+      ],
+      [
+        1,
+        8,
+        3
+      ],
+      [
+        0,
+        1,
+        11
+      ]
+    ]
+  },
+  "model_3": {
+    "name": "Model 3 - Minimal Texture",
+    "feature_count": 40,
+    "feature_breakdown": {
+      "color_features": 14,
+      "shape_features": 4,
+      "texture_features": 22,
+      "texture_details": "Grayscale GLCM only (22)"
+    },
+    "hyperparameters": {
+      "svm__C": 10,
+      "svm__gamma": 0.1
+    },
+    "performance": {
+      "train_accuracy": 0.9642857142857143,
+      "test_accuracy": 0.9166666666666666,
+      "train_accuracy_percent": "96.43%",
+      "test_accuracy_percent": "91.67%"
+    },
+    "per_class_metrics": {
+      "Bacterial leaf blight": {
+        "samples": 12,
+        "correct": 11,
+        "accuracy": 0.9166666666666666,
+        "precision": 1.0,
+        "recall": 0.9166666666666666,
+        "f1_score": 0.9565217391304348
+      },
+      "Brown spot": {
+        "samples": 12,
+        "correct": 11,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.9166666666666666,
+        "recall": 0.9166666666666666,
+        "f1_score": 0.9166666666666666
+      },
+      "Leaf smut": {
+        "samples": 12,
+        "correct": 11,
+        "accuracy": 0.9166666666666666,
+        "precision": 0.8461538461538461,
+        "recall": 0.9166666666666666,
+        "f1_score": 0.8799999999999999
+      }
+    },
+    "confusion_matrix": [
+      [
+        11,
+        0,
+        1
+      ],
+      [
+        0,
+        11,
+        1
+      ],
+      [
+        0,
+        1,
+        11
+      ]
+    ]
+  },
+  "comparison": {
+    "best_model_by_test_accuracy": "Model 3",
+    "accuracy_comparison": {
+      "Model 1 (88 feat)": "86.11%",
+      "Model 2 (72 feat)": "86.11%",
+      "Model 3 (40 feat)": "91.67%"
+    },
+    "feature_efficiency": {
+      "Model 1": "0.9785% per feature",
+      "Model 2": "1.1960% per feature",
+      "Model 3": "2.2917% per feature"
+    }
+  },
+  "optimization_details": {
+    "glcm_levels_used": 64,
+    "original_glcm_levels": 256,
+    "speedup_factor": "3-5x faster",
+    "parallel_processing": true,
+    "kernel_function": "RBF (Radial Basis Function / Gaussian)"
+  }
+}
